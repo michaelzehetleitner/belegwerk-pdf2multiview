@@ -1,0 +1,39 @@
+[project]
+name = "belegwerk-pdf2multiview"
+version = "0.1.0"
+description = "PDF ingestion into the Belegwerk paper-store format"
+authors = [
+    { name = "Michael Zehetleitner" }
+]
+license = "AGPL-3.0-only"
+requires-python = ">=3.12"
+dependencies = [
+    "docling==2.111.0",
+    "numpy",
+    "pymupdf",
+]
+
+[project.urls]
+Issues = "https://github.com/michaelzehetleitner/belegwerk-pdf2multiview/issues"
+
+[project.scripts]
+bw-ingest = "belegwerk_pdf2multiview.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "ruff>=0.16.4",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.6,<0.10.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+extend-exclude = ["*.md", "docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

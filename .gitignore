@@ -1,0 +1,19 @@
+# Local environments and build products
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+/build/
+dist/
+*.egg-info/
+
+# Keep local configuration and document data outside the checkout.
+.env
+.env.*
+profile.toml
+/var/
+/data/
+/output/
+/tmp/
+.DS_Store
